@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Gentle Walkthrough of Meta Muse — Beginner’s Interactive Guide</title>
+  <meta name="description" content="A warm, whimsical, beginner-first interactive walkthrough of Meta Muse, Meta’s personal AI agent—with verified sources and hands-on practice.">
+  <meta name="theme-color" content="#D95D4E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Top Progress Header -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="" width="34" height="34" class="brand-icon">
+        <div>
+          <span class="brand-title">Muse Gentle Guide</span>
+          <span class="brand-sub">Verified Dec 4, 2026</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="Walkthrough progress">
+        <div class="progress-meta">
+          <span id="progress-label">Chapter 1 of 7</span>
+          <span id="progress-percent">14%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14" id="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 14%"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-ghost menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="chapter-nav">
+        <span aria-hidden="true">☰</span> Chapters
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Chapter Navigation Rail / Mobile Drawer -->
+    <nav id="chapter-nav" class="chapter-nav" aria-label="Walkthrough chapters">
+      <div class="nav-header">
+        <p class="nav-eyebrow">Your Guided Path</p>
+        <button type="button" class="btn-ghost nav-close" id="nav-close" aria-label="Close chapter menu">✕</button>
+      </div>
+      <ol class="chapter-list" id="chapter-list"></ol>
+      <div class="nav-footer">
+        <button type="button" class="btn-soft small-btn" id="open-sources-btn">
+          📚 View Full Source Map
+        </button>
+        <p class="offline-badge" id="offline-status" aria-live="polite">Ready for reading</p>
+      </div>
+    </nav>
+
+    <!-- Main Walkthrough Content -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- ==================== CHAPTER 1 ==================== -->
+      <section id="ch-1" class="chapter active" data-chapter="0" aria-labelledby="ch-1-heading">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="pill pill-accent">Chapter 1 of 7 · First Contact</span>
+            <h1 id="ch-1-heading">Meet Meta Muse: A Personal AI Agent Built to Help Do the Work</h1>
+            <p class="lead">
+              If you have never used an AI agent before, take a deep breath—you are in the right place.
+              This guide walks beside you step by step, in plain English, with zero tech jargon and total honesty about what Muse can and cannot do.
+            </p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 180 160" class="spot-svg">
+              <circle cx="90" cy="84" r="62" fill="#FFE7A8" opacity="0.45"/>
+              <path d="M50 128 Q90 144 130 128" fill="none" stroke="#E9DFD3" stroke-width="6" stroke-linecap="round"/>
+              <rect x="54" y="44" width="72" height="70" rx="28" fill="#FFFDF9" stroke="#2B2623" stroke-width="4"/>
+              <circle cx="90" cy="79" r="22" fill="#F6B87A"/>
+              <circle cx="82" cy="75" r="3.5" fill="#2B2623"/>
+              <circle cx="98" cy="75" r="3.5" fill="#2B2623"/>
+              <path d="M83 86 Q90 92 97 86" fill="none" stroke="#2B2623" stroke-width="3" stroke-linecap="round"/>
+              <path d="M68 44 C68 28, 112 28, 112 44" fill="none" stroke="#5F564F" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="144" cy="40" r="6" fill="#D95D4E"/>
+              <circle cx="34" cy="54" r="5" fill="#7465B8"/>
+              <circle cx="150" cy="96" r="4" fill="#4E8A6E"/>
+            </svg>
+          </div>
+        </div>
+
+        <article class="card">
+          <h2>What is Muse, really?</h2>
+          <p>
+            Announced by Meta in September 2026 and powered by Meta’s <strong>Muse Spark</strong> model,
+            <strong>Muse</strong> is a <em>personal AI agent</em>. Unlike a regular chatbot that only writes answers on a screen,
+            Muse is designed to actually carry out multi-step tasks for you—like organizing a trip, filling out forms,
+            checking your calendar, or building a custom tracker—while checking with you before important steps.
+          </p>
+
+          <!-- Interactive Chatbot vs Agent Toggle -->
+          <div class="interactive-box" aria-label="Compare a regular chatbot with Meta Muse">
+            <p class="widget-label">✨ Try toggling to see the difference</p>
+            <div class="segmented" role="tablist" aria-label="Comparison mode">
+              <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-compare="chatbot">Regular Chatbot</button>
+              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-compare="muse">Meta Muse (Agent)</button>
+            </div>
+            <div class="compare-panel" id="compare-panel" aria-live="polite">
+              <p><strong>You say:</strong> “I want to host a dinner party Saturday for 4 friends.”</p>
+              <p id="compare-output">
+                <strong>A regular chatbot</strong> writes out a nice list of recipe ideas and tips—and then stops. You still have to make the grocery list, check everyone’s dietary notes, and send the invites yourself.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Where does Muse “live”?</h3>
+            <p>
+              Meta describes Muse as running on its own dedicated cloud computer called a <strong>Muse Secure VM</strong>
+              (a “virtual machine”—basically a private Linux computer in the cloud with its own web browser, files, and storage).
+              Your Muse’s VM is isolated so no other user’s agent can reach it.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>How do you reach it?</h3>
+            <p>
+              As of late November 2026, Meta offers Muse via:
+            </p>
+            <ul class="clean-list">
+              <li>The <strong>Muse app</strong> on iOS, Android, and macOS (no Windows desktop app yet)</li>
+              <li>The web at <strong>muse.ai</strong></li>
+              <li>Directly inside <strong>WhatsApp</strong> chats</li>
+              <li><em>Coming soon:</em> Meta’s AI glasses (announced as rolling out ahead)</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card">
+          <h3>Availability, Age &amp; Pricing (As of November–December 2026)</h3>
+          <p>
+            Muse is rolling out country by country—including the US, Canada, Mexico, Japan, Singapore, Australia, and the UK as of late November 2026.
+            <strong>Availability and specific features (like voice mode or local store connectors) vary by country.</strong>
+            Meta requires users to be <strong>18 or older</strong> (or the age of majority where you live) to subscribe.
+          </p>
+          <div class="tier-grid">
+            <div class="tier">
+              <span class="tier-name">Free</span>
+              <span class="tier-price">$0</span>
+              <p>Includes a refreshing usage limit for trying Muse and light errands. Meta does not publish an exact task count.</p>
+            </div>
+            <div class="tier">
+              <span class="tier-name">Power</span>
+              <span class="tier-price">$20 / mo</span>
+              <p>Listed in Meta’s Help Center as 500M “Muse tokens” per week for regular daily use.</p>
+            </div>
+            <div class="tier">
+              <span class="tier-name">Maximum</span>
+              <span class="tier-price">$100 / mo</span>
+              <p>Listed as 3B “Muse tokens” per week for heavy, long-running work.</p>
+            </div>
+          </div>
+          <p class="caveat">
+            <strong>Honest caveat:</strong> Meta meters usage in “Muse tokens” per week, not tasks, and has not published how many tokens a typical task uses. Prices and limits may vary by region or change over time.
+          </p>
+        </article>
+
+        <div class="provenance-slot" data-sources="S1,S2,S3,S5,S6,S7,S10"></div>
+      </section>
+
+      <!-- ==================== CHAPTER 2 ==================== -->
+      <section id="ch-2" class="chapter" data-chapter="1" aria-labelledby="ch-2-heading">
+        <span class="pill pill-sage">Chapter 2 of 7 · Safety &amp; Control</span>
+        <h1 id="ch-2-heading">Safety, Control &amp; Trust Come First</h1>
+        <p class="lead">
+          Before you ever connect an app or ask Muse to do an errand, you deserve to know how the guardrails work—and where the honest limits still are.
+        </p>
+
+        <article class="card">
+          <h2>You remain the boss</h2>
+          <p>
+            Inside your Muse Secure VM, Meta runs a second, separate helper called the <strong>Sentinel</strong>.
+            The Sentinel is separated from Muse at the system level. Meta states that nothing Muse does reaches the internet unless the Sentinel allows it—and for consequential actions like sending an email or making a purchase, it pauses and asks <em>you</em> in a separate approval dialog outside the chat.
+          </p>
+
+          <!-- Interactive Sentinel Approval Simulator -->
+          <div class="interactive-box" aria-label="Practice approving or denying Muse actions">
+            <p class="widget-label">🛡️ Practice Being the Boss: Sentinel Approval Simulator</p>
+            <div class="sim-tabs" id="sim-tabs" role="tablist" aria-label="Practice scenarios"></div>
+            <div class="sim-card" id="sim-card">
+              <p class="sim-title" id="sim-title"></p>
+              <p class="sim-detail" id="sim-detail"></p>
+              <div class="sim-actions">
+                <button type="button" class="btn-primary sim-choice" data-choice="once">Allow Once</button>
+                <button type="button" class="btn-soft sim-choice" data-choice="always">Always Allow</button>
+                <button type="button" class="btn-ghost sim-choice" data-choice="deny">Deny</button>
+              </div>
+              <div class="sim-feedback" id="sim-feedback" aria-live="polite">
+                Pick an option above to see what’s safest for a beginner.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>What Muse cannot see</h3>
+            <ul class="clean-list">
+              <li><strong>Passwords:</strong> Saved in a Secure Credentials Store so Muse can use them without the AI model reading them—even passwords you type into its browser.</li>
+              <li><strong>Real card numbers:</strong> When paying with <strong>Link / Onelink</strong> (built by Stripe), it generates a one-time card number tied to that merchant and amount, with Link purchase protections on eligible orders.</li>
+              <li><strong>Your ads profile:</strong> Meta states Muse conversations and VM data are not shared with Meta’s ad systems.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>What you can always review &amp; change</h3>
+            <ul class="clean-list">
+              <li><strong>Activity Log:</strong> A complete audit trail of what Muse has done and plans to do.</li>
+              <li><strong>Granular access:</strong> Connect one app at a time (e.g., read-only email vs. sending) and disconnect anytime.</li>
+              <li><strong>Training opt-out &amp; “Forget”:</strong> By default, Meta uses interactions (with key personal info removed) to train models, but you can switch this off in Settings and tell Muse to forget specific memories.</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card card-warning">
+          <h3>Honest Limitations &amp; What’s Still Evolving</h3>
+          <ul class="clean-list">
+            <li><strong>Isolation is from other users, not yet from Meta:</strong> Meta’s documentation notes that today’s Secure VM does not prevent Meta from accessing data when necessary to support, secure, or operate the service. A user-key-encrypted <em>Muse Confidential VM</em> is announced for later in 2026, but is not generally available yet.</li>
+            <li><strong>Mistakes &amp; prompt injection:</strong> Meta’s Help Center warns that Muse “may be inaccurate or take unexpected actions.” Independent November 2026 reporting by Reuters also documented early hallucinations and cases where broad phone/computer permissions let Muse read notifications users didn’t expect.</li>
+            <li><strong>Not every website allows AI agents:</strong> Retailers like Amazon and Kohl’s currently block or do not support Muse checkouts.</li>
+          </ul>
+          <p class="small-note">
+            <strong>Beginner rule of thumb:</strong> Start with read-only permissions, choose <em>Allow once</em> for messages and purchases, and keep OS-level permissions narrow.
+          </p>
+        </article>
+
+        <div class="provenance-slot" data-sources="S1,S2,S3,S4,S5,S8,S9,S10"></div>
+      </section>
+
+      <!-- ==================== CHAPTER 3 ==================== -->
+      <section id="ch-3" class="chapter" data-chapter="2" aria-labelledby="ch-3-heading">
+        <span class="pill pill-lavender">Chapter 3 of 7 · Getting Started</span>
+        <h1 id="ch-3-heading">Your First 10 Minutes with Muse</h1>
+        <p class="lead">
+          You don’t need to connect your bank or inbox on day one. Here is the calmest, safest way to take your first steps.
+        </p>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Sign in with a Meta Account</h3>
+              <p>
+                Open the Muse app (iOS, Android, or Mac), visit <strong>muse.ai</strong>, or message Muse in WhatsApp.
+                Sign in with an existing Meta Account—or create a fresh one using just an email address or phone number if you prefer not to link Facebook or Instagram.
+              </p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Make it feel like yours</h3>
+              <p>
+                You can give your Muse a friendly name, pick an avatar, choose a voice (where voice mode is available), and simply tell it how you like to communicate—for example, “Keep answers short and warm.”
+              </p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Try a safe, zero-connector chat</h3>
+              <p>
+                Notice something neat: Muse’s Chat tab is <strong>not turn-by-turn</strong>. You don’t have to wait for it to finish before adding a follow-up thought, just like texting a friend. You can also open a <em>Side Chat</em> from the top-left menu, and Muse stays aware across both.
+              </p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Connect one service at a time (only when ready)</h3>
+              <p>
+                When you’re comfortable, try connecting one low-risk service—like your calendar or email set to <strong>read-only</strong>. You can disconnect any Connector in Settings whenever you want.
+              </p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">5</span>
+            <div>
+              <h3>Peek at Muse’s browser</h3>
+              <p>
+                When Muse researches a trip or checks a store, you can watch its built-in cloud browser live—and take over control at any moment if you want to click or type yourself.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Interactive "Try Saying It" Sandbox -->
+        <article class="card">
+          <p class="widget-label">💬 Try Saying It: Safe First Prompts</p>
+          <p>Tap a starter prompt below to see how a natural, beginner-friendly conversation with Muse looks.</p>
+          <div class="chip-row" id="chat-chips" role="tablist" aria-label="Sample starter prompts"></div>
+          <div class="chat-window" id="chat-window" aria-live="polite"></div>
+        </article>
+
+        <div class="provenance-slot" data-sources="S1,S2,S3,S5,S7"></div>
+      </section>
+
+      <!-- ==================== CHAPTER 4 ==================== -->
+      <section id="ch-4" class="chapter" data-chapter="3" aria-labelledby="ch-4-heading">
+        <span class="pill pill-honey">Chapter 4 of 7 · Core Mental Model</span>
+        <h1 id="ch-4-heading">How Muse Thinks: The 5-Step Loop</h1>
+        <p class="lead">
+          Once you understand this simple 5-step rhythm, everything Muse does will make intuitive sense.
+        </p>
+
+        <article class="card">
+          <p class="widget-label">🧭 Click each step to follow a real dinner-party example</p>
+          <div class="stepper-bar" id="stepper-bar" role="tablist" aria-label="5-step mental model"></div>
+          <div class="stepper-detail" id="stepper-detail" aria-live="polite"></div>
+        </article>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Long-running work &amp; memory</h3>
+            <p>
+              For tasks that take more than a few seconds, Muse keeps working inside its Secure VM even after you close the app, and pings you when something changes or needs approval.
+              It also remembers details you share—like a friend’s allergy—and you can inspect its memory files or tell it to <strong>“forget”</strong> anything at any time.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Proactive vs. reactive help</h3>
+            <p>
+              <strong>Reactive:</strong> You ask a question or assign a task, and Muse responds.<br>
+              <strong>Proactive:</strong> Over time, Muse can suggest ideas unprompted (for example, noticing a busy week on a connected calendar and offering to help). If proactive nudges ever feel too chatty, you can tell Muse to dial them back or adjust Connector settings.
+            </p>
+          </article>
+        </div>
+
+        <div class="provenance-slot" data-sources="S1,S2,S3,S4,S10"></div>
+      </section>
+
+      <!-- ==================== CHAPTER 5 ==================== -->
+      <section id="ch-5" class="chapter" data-chapter="4" aria-labelledby="ch-5-heading">
+        <span class="pill pill-accent">Chapter 5 of 7 · The 20-Use-Case Ladder</span>
+        <h1 id="ch-5-heading">20 Progressive Use Cases: From Tiny Helpers to Ongoing Goals</h1>
+        <p class="lead">
+          Start at Level 1 with zero connectors and climb at your own pace. Tap any card to see what to say, what Muse does, what you approve, and what to try next.
+        </p>
+
+        <div class="ladder-controls">
+          <div class="filter-row" role="group" aria-label="Filter use cases by difficulty level">
+            <button type="button" class="filter-btn active" data-level="all">All 20</button>
+            <button type="button" class="filter-btn" data-level="1">Level 1 · Tiny Helpers</button>
+            <button type="button" class="filter-btn" data-level="2">Level 2 · Everyday Errands</button>
+            <button type="button" class="filter-btn" data-level="3">Level 3 · Personal Projects</button>
+            <button type="button" class="filter-btn" data-level="4">Level 4 · Ongoing Goals</button>
+          </div>
+          <p class="saved-counter" id="saved-counter" aria-live="polite">Saved to try: 0 / 20</p>
+        </div>
+
+        <p class="small-note legend-note">
+          <strong>Transparency note:</strong> Cards badged <span class="badge-illustrative">Illustrative</span> combine confirmed Muse building blocks (browser, connectors, reminders, Spaces) into realistic everyday scenarios not individually scripted in Meta’s docs.
+        </p>
+
+        <div id="use-case-list" class="use-case-grid"></div>
+
+        <div class="provenance-slot" data-sources="S1,S2,S3,S4,S5,S9,S10"></div>
+      </section>
+
+      <!-- ==================== CHAPTER 6 ==================== -->
+      <section id="ch-6" class="chapter" data-chapter="5" aria-labelledby="ch-6-heading">
+        <span class="pill pill-sage">Chapter 6 of 7 · Practical Wisdom</span>
+        <h1 id="ch-6-heading">Practical Tips, Common Gotchas &amp; Gentle Best Practices</h1>
+        <p class="lead">
+          A few tiny habits make the difference between a clunky experience and a genuinely helpful companion.
+        </p>
+
+        <div class="tips-grid">
+          <article class="card">
+            <h3>1. Give clear goals + boundaries</h3>
+            <p>
+              Include your budget, deadline, and “do nots” up front. Instead of <em>“Find a hotel,”</em> try <em>“Find 3 quiet hotels near the train station under $160/night with free cancellation—don’t book yet.”</em>
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>2. Stay in the loop vs. step away</h3>
+            <p>
+              For brand-new tasks or websites, watch Muse’s browser for a minute so you see how it behaves. Once you trust a routine (like summarizing a PDF), feel free to close the app and let it finish in the background.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>3. Review your Activity Log</h3>
+            <p>
+              Make a quick habit of glancing at the Activity Log after multi-step tasks. It shows what Muse did and what it plans next, making it easy to spot any misunderstandings early.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>4. Practice calm privacy hygiene</h3>
+            <p>
+              Connect one service at a time, start email on <strong>read-only</strong>, keep purchases and outgoing messages on <strong>Allow once</strong>, and avoid granting broad phone/computer accessibility permissions unless you truly need them.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>5. When Muse gets stuck or asks for help</h3>
+            <p>
+              Some websites block AI browsers (like Amazon or Kohl’s), and sometimes Muse will ask a clarifying question or hit a login wall. You can jump into its browser to click a button yourself, or simply say <em>“Stop here and give me the link so I can finish.”</em>
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>6. Double-check numbers &amp; dates</h3>
+            <p>
+              Because AI models can still make mistakes or invent details (hallucinations), always verify prices, flight dates, and recipient names on the Sentinel approval screen before tapping Allow.
+            </p>
+          </article>
+        </div>
+
+        <div class="provenance-slot" data-sources="S1,S3,S4,S8,S9,S10"></div>
+      </section>
+
+      <!-- ==================== CHAPTER 7 ==================== -->
+      <section id="ch-7" class="chapter" data-chapter="6" aria-labelledby="ch-7-heading">
+        <span class="pill pill-accent">Chapter 7 of 7 · Closing Invitation</span>
+        <h1 id="ch-7-heading">Start Small. Stay Curious. You’re Always the Boss.</h1>
+        <p class="lead">
+          You don’t need to automate your whole life today. Pick just one tiny helper from Level 1—like turning a messy thought into a checklist—and see how it feels.
+        </p>
+
+        <article class="card highlight-card">
+          <h2>Your 3-Step Gentle Launch Plan</h2>
+          <ol class="clean-list numbered">
+            <li><strong>Try one zero-connector task</strong> (a checklist, a PDF summary, or a reminder) to get comfortable with the chat flow.</li>
+            <li><strong>Check your Settings</strong>: decide whether you want AI model training switched off, and customize Muse’s tone so it feels warm and clear.</li>
+            <li><strong>Grow at your own speed</strong>: add one Connector only when it saves you real time, and keep <em>Allow once</em> on for anything that sends or spends.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h2>Official Meta Muse Resources</h2>
+          <p>Ready to explore on your own? Here are the official starting points:</p>
+          <ul class="link-list">
+            <li><a href="https://ai.meta.com/muse/" target="_blank" rel="noopener noreferrer">Meta AI — Muse Overview &amp; Features ↗</a></li>
+            <li><a href="https://www.meta.com/help/superintelligence/1303670544995562/" target="_blank" rel="noopener noreferrer">Meta Help Center — Muse Help Hub ↗</a></li>
+            <li><a href="https://www.meta.com/help/superintelligence/1047255454427887/" target="_blank" rel="noopener noreferrer">Meta Help Center — How Muse Handles Privacy, Safety &amp; Security ↗</a></li>
+          </ul>
+        </article>
+
+        <article class="card" id="full-source-map">
+          <h2>Complete Source Map (Verified Dec 4, 2026)</h2>
+          <p class="small-note">
+            Every factual claim in this guide is backed by the dated primary and reputable secondary sources below.
+          </p>
+          <div id="source-map-list" class="source-list"></div>
+        </article>
+      </section>
+
+      <!-- Sequential Chapter Navigation Footer -->
+      <footer class="chapter-footer" role="contentinfo">
+        <button type="button" class="btn-soft" id="prev-btn">← Previous Chapter</button>
+        <span class="footer-step" id="footer-step">Chapter 1 of 7</span>
+        <button type="button" class="btn-primary" id="next-btn">Next Chapter →</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Lightweight Sources Modal (for quick inspection from anywhere) -->
+  <div class="modal-backdrop" id="sources-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title">
+      <div class="modal-header">
+        <h2 id="sources-modal-title">About These Facts &amp; Source Map</h2>
+        <button type="button" class="btn-ghost" id="close-sources-modal" aria-label="Close source map">✕</button>
+      </div>
+      <p class="small-note">
+        Last verified December 4, 2026. Product details, pricing, and regional availability can change—check official Meta links for the latest updates.
+      </p>
+      <div id="modal-source-list" class="source-list"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
