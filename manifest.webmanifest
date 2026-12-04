@@ -1,0 +1,17 @@
+{
+  "name": "A Gentle Walkthrough of Meta Muse",
+  "short_name": "Muse Guide",
+  "description": "A friendly, beginner-first interactive walkthrough of Meta Muse, Meta's personal AI agent.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#D95D4E",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
